@@ -13,18 +13,18 @@ This **public** repository distributes reviewed calendar data for the ARTIN Andr
 - The signing private key must never be committed to this repository. Only public verification material may be included in the app.
 - Downloads must be atomic: validate the complete year and signature before replacing an installed year. On any network or validation failure, keep the existing offline calendar and all personal events unchanged.
 
-## Planned distribution layout
+## Distribution layout
 
 ```text
-manifest.json
 calendar/
   1405.json
   1406.json   # only after the official 1406 publication is available and reviewed
 signing/
   calendar-signing-public-key.txt
+SIGNING-PROTOCOL.md
 ```
 
-The manifest will identify each available year, revision, package path, package digest, source publication URL and source-document digest. The manifest itself will be authenticated with the app-pinned Ed25519 public key.
+The app requests the year-specific path `calendar/<solarYear>.json` from this repository. Each year file is a complete JSON envelope containing the payload, its SHA-256 digest, and a detached Ed25519 signature over the canonical payload bytes. The app pins the public key and verifies the signature before importing downloaded data. See [SIGNING-PROTOCOL.md](SIGNING-PROTOCOL.md) for the exact format.
 
 ## Current status
 
